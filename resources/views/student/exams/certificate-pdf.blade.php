@@ -6,7 +6,7 @@
     <style>
         body { font-family: DejaVu Sans, sans-serif; color: #1e293b; margin: 0; padding: 30px; }
         .frame { border: 6px double #4f46e5; padding: 35px; text-align: center; }
-        .brand { font-size: 16px; font-weight: bold; color: #4f46e5; letter-spacing: 2px; text-transform: uppercase; }
+        .brand { font-size: 16px; font-weight: bold; color: #4f46e5; letter-spacing: 1px; }
         h1 { font-size: 32px; margin: 12px 0 8px; color: #0f172a; }
         .sub { font-size: 14px; color: #64748b; margin-bottom: 24px; }
         .student { font-size: 26px; font-weight: bold; color: #1e293b; margin: 10px 0; }
@@ -22,7 +22,7 @@
 </head>
 <body>
     <div class="frame">
-        <div class="brand">ExamPortal Official Scorecard</div>
+        <div class="brand">thrumble.exams Official Scorecard</div>
         <h1>{{ $attempt->is_passed ? 'Certificate of Achievement' : 'Exam Result Summary' }}</h1>
         <div class="sub">This document certifies the exam performance of</div>
 
@@ -58,7 +58,8 @@
 
         <div class="footer">
             Submitted on {{ $attempt->submitted_at?->format('F j, Y g:i A') }} &bull;
-            Verification ID: {{ $attempt->verificationCode() }}
+            Verification ID: {{ $attempt->verificationCode() }}<br>
+            thrumble.exams &bull; Developed by Attrix Technologies (https://www.attrixtech.com) &bull; Marketed by Infusionn Pvt. Ltd. (https://www.infusionn.in)
         </div>
     </div>
 </body>

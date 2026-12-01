@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ config('app.name', 'ExamPortal') }} — Online MCQ Exam & Instant Practice Portal</title>
+    <title>{{ config('app.name', 'thrumble.exams') }} — Online MCQ Exam & Instant Practice Platform</title>
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800&display=swap" rel="stylesheet" />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -14,8 +14,8 @@
     <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <a href="{{ route('home') }}" class="flex items-center gap-2.5 font-extrabold text-slate-900 text-xl tracking-tight">
-                <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white text-base shadow-md shadow-indigo-500/25">E</span>
-                <span>Exam<span class="text-indigo-600">Portal</span></span>
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white text-base shadow-md shadow-indigo-500/25">t</span>
+                <span>thrumble<span class="text-indigo-600">.exams</span></span>
             </a>
 
             <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
@@ -127,7 +127,7 @@
     {{-- Features Section --}}
     <section id="features" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div class="text-center max-w-2xl mx-auto mb-12">
-            <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Everything You Need in an Exam Portal</h2>
+            <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Everything You Need in thrumble.exams</h2>
             <p class="mt-2 text-slate-600 text-sm sm:text-base">Built for students preparing for certifications and instructors running structured assessments.</p>
         </div>
 
@@ -223,8 +223,15 @@
 
     <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-            <div class="font-bold text-white text-sm">Exam<span class="text-indigo-400">Portal</span></div>
-            <div>&copy; {{ date('Y') }} ExamPortal. Built with Laravel &amp; MySQL.</div>
+            <div class="font-bold text-white text-sm">thrumble<span class="text-indigo-400">.exams</span></div>
+            <div class="text-center sm:text-right space-y-1">
+                <div>&copy; {{ date('Y') }} thrumble.exams. All rights reserved.</div>
+                <div>
+                    Developed by <a href="https://www.attrixtech.com" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 hover:underline">Attrix Technologies</a>
+                    &bull;
+                    Marketed by <a href="https://www.infusionn.in" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 hover:underline">Infusionn Pvt. Ltd.</a>
+                </div>
+            </div>
         </div>
     </footer>
 </body>

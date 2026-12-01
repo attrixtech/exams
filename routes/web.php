@@ -31,7 +31,7 @@ Route::middleware(['auth'])->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // Student Exam Portal
+    // Student Exams
     Route::get('/exams/{exam:slug}', [StudentExamController::class, 'show'])->name('exams.show');
     Route::post('/exams/{exam:slug}/start', [StudentExamController::class, 'start'])->name('exams.start');
     Route::get('/exams/{exam:slug}/leaderboard', [StudentExamController::class, 'leaderboard'])->name('exams.leaderboard');

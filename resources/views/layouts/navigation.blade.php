@@ -4,8 +4,8 @@
             <div class="flex items-center">
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 font-extrabold text-slate-900 text-lg tracking-tight">
-                        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white text-sm font-extrabold shadow-sm shadow-indigo-500/30">E</span>
-                        <span>Exam<span class="text-indigo-600">Portal</span></span>
+                        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white text-sm font-extrabold shadow-sm shadow-indigo-500/30">t</span>
+                        <span>thrumble<span class="text-indigo-600">.exams</span></span>
                     </a>
                 </div>
 

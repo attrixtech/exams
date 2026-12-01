@@ -1,4 +1,4 @@
-# ExamPortal — Online MCQ Exam & Instant Practice Platform
+# thrumble.exams — Online MCQ Exam & Instant Practice Platform
 
 A full-featured online MCQ examination and instant practice portal built with **Laravel 12**, **Tailwind CSS**, **Alpine.js**, and **MySQL (XAMPP / phpMyAdmin)**.
 
@@ -51,8 +51,8 @@ A full-featured online MCQ examination and instant practice portal built with **
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/webotapp-academy/exam-portal.git
-   cd exam-portal
+   git clone <repository-url>
+   cd exams
    ```
 
 2. **Install dependencies**
@@ -95,6 +95,13 @@ All seeded accounts use the password: `password`
 
 | Role | Email |
 | :--- | :--- |
-| **Admin** | `admin@examportal.test` |
-| **Examiner** | `examiner@examportal.test` |
-| **Student** | `student@examportal.test` |
+| **Admin** | `admin@thrumble.exams` |
+| **Examiner** | `examiner@thrumble.exams` |
+| **Student** | `student@thrumble.exams` |
+
+---
+
+## Credits
+
+- **Developed by:** [Attrix Technologies](https://www.attrixtech.com)
+- **Marketed by:** [Infusionn Pvt. Ltd.](https://www.infusionn.in)

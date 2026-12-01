@@ -15,9 +15,9 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $admin = User::firstOrCreate(
-            ['email' => 'admin@examportal.test'],
+            ['email' => 'admin@thrumble.exams'],
             [
-                'name' => 'Portal Admin',
+                'name' => 'thrumble.exams Admin',
                 'password' => Hash::make('password'),
                 'role' => 'admin',
                 'is_active' => true,
@@ -25,7 +25,7 @@ class DatabaseSeeder extends Seeder
         );
 
         $examiner = User::firstOrCreate(
-            ['email' => 'examiner@examportal.test'],
+            ['email' => 'examiner@thrumble.exams'],
             [
                 'name' => 'Jane Examiner',
                 'password' => Hash::make('password'),
@@ -35,7 +35,7 @@ class DatabaseSeeder extends Seeder
         );
 
         User::firstOrCreate(
-            ['email' => 'student@examportal.test'],
+            ['email' => 'student@thrumble.exams'],
             [
                 'name' => 'Alex Student',
                 'password' => Hash::make('password'),

@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'ExamPortal') }}</title>
+        <title>{{ config('app.name', 'thrumble.exams') }}</title>
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800&display=swap" rel="stylesheet" />
@@ -63,7 +63,7 @@
             </main>
 
             <footer class="bg-white border-t border-slate-200/80 py-4 text-center text-xs text-slate-400">
-                &copy; {{ date('Y') }} ExamPortal &bull; Laravel Online MCQ Assessment Platform
+                <div>&copy; {{ date('Y') }} thrumble.exams &bull; Developed by <a href="https://www.attrixtech.com" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">Attrix Technologies</a> &bull; Marketed by <a href="https://www.infusionn.in" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">Infusionn Pvt. Ltd.</a></div>
             </footer>
         </div>
     </body>
