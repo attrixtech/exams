@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'thrumble.exams') }}</title>
+        <title>{{ config('branding.name') }}</title>
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800&display=swap" rel="stylesheet" />
@@ -63,7 +63,27 @@
             </main>
 
             <footer class="bg-white border-t border-slate-200/80 py-4 text-center text-xs text-slate-400">
-                <div>&copy; {{ date('Y') }} thrumble.exams &bull; Developed by <a href="https://www.attrixtech.com" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">Attrix Technologies</a> &bull; Marketed by <a href="https://www.infusionn.in" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">Infusionn Pvt. Ltd.</a></div>
+                <div>
+                    {{ config('branding.footer.copyright') ?: ('© ' . date('Y') . ' ' . config('branding.name')) }}
+                    @if(config('branding.footer.show_credits') && (filled(config('branding.footer.credit_text')) || filled(config('branding.footer.secondary_credit_text'))))
+                        @if(filled(config('branding.footer.credit_text')))
+                            &bull;
+                            @if(filled(config('branding.footer.credit_url')))
+                                <a href="{{ config('branding.footer.credit_url') }}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">{{ config('branding.footer.credit_text') }}</a>
+                            @else
+                                <span>{{ config('branding.footer.credit_text') }}</span>
+                            @endif
+                        @endif
+                        @if(filled(config('branding.footer.secondary_credit_text')))
+                            &bull;
+                            @if(filled(config('branding.footer.secondary_credit_url')))
+                                <a href="{{ config('branding.footer.secondary_credit_url') }}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">{{ config('branding.footer.secondary_credit_text') }}</a>
+                            @else
+                                <span>{{ config('branding.footer.secondary_credit_text') }}</span>
+                            @endif
+                        @endif
+                    @endif
+                </div>
             </footer>
         </div>
     </body>

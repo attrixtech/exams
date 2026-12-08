@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'thrumble.exams') }}</title>
+        <title>{{ config('branding.name') }}</title>
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800&display=swap" rel="stylesheet" />
@@ -17,10 +17,18 @@
         <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 px-4 bg-gradient-to-br from-slate-50 via-indigo-50/40 to-violet-50/60">
             <div class="mb-6 text-center">
                 <a href="{{ route('home') }}" class="inline-flex items-center gap-3">
-                    <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white text-xl font-extrabold shadow-lg shadow-indigo-500/30">t</span>
-                    <span class="text-2xl font-extrabold tracking-tight text-slate-900">thrumble<span class="text-indigo-600">.exams</span></span>
+                    @if(filled(config('branding.logo')))
+                        <img src="{{ asset(config('branding.logo')) }}" alt="{{ config('branding.name') }}" class="h-11 w-auto">
+                    @else
+                        <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white text-xl font-extrabold shadow-lg shadow-indigo-500/30">{{ strtoupper(substr(config('branding.name'), 0, 1)) }}</span>
+                    @endif
+                    @if(filled(config('branding.prefix')) || filled(config('branding.suffix')))
+                        <span class="text-2xl font-extrabold tracking-tight text-slate-900">{{ config('branding.prefix') }}<span class="text-indigo-600">{{ config('branding.suffix') }}</span></span>
+                    @else
+                        <span class="text-2xl font-extrabold tracking-tight text-slate-900">{{ config('branding.name') }}</span>
+                    @endif
                 </a>
-                <p class="mt-1.5 text-xs font-medium text-slate-500">Online MCQ Assessments &amp; Instant Practice</p>
+                <p class="mt-1.5 text-xs font-medium text-slate-500">{{ config('branding.tagline') }}</p>
             </div>
 
             <div class="w-full sm:max-w-md px-7 py-7 bg-white shadow-xl shadow-slate-200/70 border border-slate-200/80 overflow-hidden rounded-2xl">
@@ -34,25 +42,30 @@
                         <span class="font-normal text-slate-400">&mdash; click to auto-login</span>
                     @endif
                 </div>
+                @php
+                    $demoAdminEmail = \App\Support\CountryProfile::demoEmail('admin');
+                    $demoExaminerEmail = \App\Support\CountryProfile::demoEmail('examiner');
+                    $demoStudentEmail = \App\Support\CountryProfile::demoEmail('student');
+                @endphp
                 @if (request()->routeIs('login'))
                     <div class="flex flex-wrap gap-2">
                         <button type="button"
-                                onclick="demoLogin('admin@thrumble.exams', 'password')"
+                                onclick="demoLogin('{{ $demoAdminEmail }}', 'password')"
                                 class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 border border-slate-200 hover:border-indigo-300 transition cursor-pointer">
                             <span class="font-semibold">Admin:</span>
-                            <code class="text-slate-800">admin@thrumble.exams</code>
+                            <code class="text-slate-800">{{ $demoAdminEmail }}</code>
                         </button>
                         <button type="button"
-                                onclick="demoLogin('examiner@thrumble.exams', 'password')"
+                                onclick="demoLogin('{{ $demoExaminerEmail }}', 'password')"
                                 class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 border border-slate-200 hover:border-indigo-300 transition cursor-pointer">
                             <span class="font-semibold">Examiner:</span>
-                            <code class="text-slate-800">examiner@thrumble.exams</code>
+                            <code class="text-slate-800">{{ $demoExaminerEmail }}</code>
                         </button>
                         <button type="button"
-                                onclick="demoLogin('student@thrumble.exams', 'password')"
+                                onclick="demoLogin('{{ $demoStudentEmail }}', 'password')"
                                 class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 border border-slate-200 hover:border-indigo-300 transition cursor-pointer">
                             <span class="font-semibold">Student:</span>
-                            <code class="text-slate-800">student@thrumble.exams</code>
+                            <code class="text-slate-800">{{ $demoStudentEmail }}</code>
                         </button>
                     </div>
                     <script>
@@ -68,17 +81,36 @@
                     </script>
                 @else
                     <div class="flex flex-wrap gap-x-4 gap-y-1">
-                        <span>Admin: <code class="text-slate-800">admin@thrumble.exams</code></span>
-                        <span>Examiner: <code class="text-slate-800">examiner@thrumble.exams</code></span>
-                        <span>Student: <code class="text-slate-800">student@thrumble.exams</code></span>
+                        <span>Admin: <code class="text-slate-800">{{ $demoAdminEmail }}</code></span>
+                        <span>Examiner: <code class="text-slate-800">{{ $demoExaminerEmail }}</code></span>
+                        <span>Student: <code class="text-slate-800">{{ $demoStudentEmail }}</code></span>
                     </div>
                 @endif
             </div>
 
             <footer class="mt-6 text-center text-xs text-slate-500">
-                Developed by <a href="https://www.attrixtech.com" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">Attrix Technologies</a>
-                &bull;
-                Marketed by <a href="https://www.infusionn.in" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">Infusionn Pvt. Ltd.</a>
+                <div>{{ config('branding.footer.copyright') ?: ('© ' . date('Y') . ' ' . config('branding.name')) }}</div>
+                @if(config('branding.footer.show_credits') && (filled(config('branding.footer.credit_text')) || filled(config('branding.footer.secondary_credit_text'))))
+                    <div class="mt-1">
+                        @if(filled(config('branding.footer.credit_text')))
+                            @if(filled(config('branding.footer.credit_url')))
+                                <a href="{{ config('branding.footer.credit_url') }}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">{{ config('branding.footer.credit_text') }}</a>
+                            @else
+                                <span>{{ config('branding.footer.credit_text') }}</span>
+                            @endif
+                        @endif
+                        @if(filled(config('branding.footer.credit_text')) && filled(config('branding.footer.secondary_credit_text')))
+                            &bull;
+                        @endif
+                        @if(filled(config('branding.footer.secondary_credit_text')))
+                            @if(filled(config('branding.footer.secondary_credit_url')))
+                                <a href="{{ config('branding.footer.secondary_credit_url') }}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 hover:underline">{{ config('branding.footer.secondary_credit_text') }}</a>
+                            @else
+                                <span>{{ config('branding.footer.secondary_credit_text') }}</span>
+                            @endif
+                        @endif
+                    </div>
+                @endif
             </footer>
         </div>
     </body>

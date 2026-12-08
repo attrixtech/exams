@@ -7,6 +7,7 @@ use App\Models\Exam;
 use App\Models\Option;
 use App\Models\Question;
 use App\Models\User;
+use App\Support\CountryProfile;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -15,9 +16,9 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $admin = User::firstOrCreate(
-            ['email' => 'admin@thrumble.exams'],
+            ['email' => CountryProfile::demoEmail('admin')],
             [
-                'name' => 'thrumble.exams Admin',
+                'name' => config('branding.name') . ' Admin',
                 'password' => Hash::make('password'),
                 'role' => 'admin',
                 'is_active' => true,
@@ -25,9 +26,9 @@ class DatabaseSeeder extends Seeder
         );
 
         $examiner = User::firstOrCreate(
-            ['email' => 'examiner@thrumble.exams'],
+            ['email' => CountryProfile::demoEmail('examiner')],
             [
-                'name' => 'Jane Examiner',
+                'name' => CountryProfile::samplePerson(0),
                 'password' => Hash::make('password'),
                 'role' => 'examiner',
                 'is_active' => true,
@@ -35,9 +36,9 @@ class DatabaseSeeder extends Seeder
         );
 
         User::firstOrCreate(
-            ['email' => 'student@thrumble.exams'],
+            ['email' => CountryProfile::demoEmail('student')],
             [
-                'name' => 'Alex Student',
+                'name' => CountryProfile::samplePerson(1),
                 'password' => Hash::make('password'),
                 'role' => 'student',
                 'is_active' => true,

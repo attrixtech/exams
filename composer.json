@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "thrumble/exams",
+    "name": "app/examination-suite",
     "type": "project",
-    "description": "thrumble.exams — Online MCQ Exam & Instant Practice Platform.",
+    "description": "Examination Suite — Online Exams & Assessment Platform.",
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {

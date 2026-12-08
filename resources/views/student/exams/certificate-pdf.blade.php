@@ -22,7 +22,7 @@
 </head>
 <body>
     <div class="frame">
-        <div class="brand">thrumble.exams Official Scorecard</div>
+        <div class="brand">{{ config('branding.name') }} Official Scorecard</div>
         <h1>{{ $attempt->is_passed ? 'Certificate of Achievement' : 'Exam Result Summary' }}</h1>
         <div class="sub">This document certifies the exam performance of</div>
 
@@ -59,7 +59,18 @@
         <div class="footer">
             Submitted on {{ $attempt->submitted_at?->format('F j, Y g:i A') }} &bull;
             Verification ID: {{ $attempt->verificationCode() }}<br>
-            thrumble.exams &bull; Developed by Attrix Technologies (https://www.attrixtech.com) &bull; Marketed by Infusionn Pvt. Ltd. (https://www.infusionn.in)
+            {{ config('branding.footer.copyright') ?: ('© ' . date('Y') . ' ' . config('branding.name')) }}
+            @if(filled(config('branding.powered_by')))
+                &bull; {{ config('branding.powered_by') }}
+            @endif
+            @if(config('branding.footer.show_credits') && (filled(config('branding.footer.credit_text')) || filled(config('branding.footer.secondary_credit_text'))))
+                @if(filled(config('branding.footer.credit_text')))
+                    &bull; {{ config('branding.footer.credit_text') }}@if(filled(config('branding.footer.credit_url'))) ({{ config('branding.footer.credit_url') }})@endif
+                @endif
+                @if(filled(config('branding.footer.secondary_credit_text')))
+                    &bull; {{ config('branding.footer.secondary_credit_text') }}@if(filled(config('branding.footer.secondary_credit_url'))) ({{ config('branding.footer.secondary_credit_url') }})@endif
+                @endif
+            @endif
         </div>
     </div>
 </body>

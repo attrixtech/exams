@@ -4,8 +4,16 @@
             <div class="flex items-center">
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 font-extrabold text-slate-900 text-lg tracking-tight">
-                        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white text-sm font-extrabold shadow-sm shadow-indigo-500/30">t</span>
-                        <span>thrumble<span class="text-indigo-600">.exams</span></span>
+                        @if(filled(config('branding.logo')))
+                            <img src="{{ asset(config('branding.logo')) }}" alt="{{ config('branding.name') }}" class="h-9 w-auto">
+                        @else
+                            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white text-sm font-extrabold shadow-sm shadow-indigo-500/30">{{ strtoupper(substr(config('branding.name'), 0, 1)) }}</span>
+                        @endif
+                        @if(filled(config('branding.prefix')) || filled(config('branding.suffix')))
+                            <span>{{ config('branding.prefix') }}<span class="text-indigo-600">{{ config('branding.suffix') }}</span></span>
+                        @else
+                            <span>{{ config('branding.name') }}</span>
+                        @endif
                     </a>
                 </div>
 
